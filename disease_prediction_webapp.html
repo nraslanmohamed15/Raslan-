@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multiple Disease Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5f7;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+    }
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #1e88e5;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f4ff;
+      border-left: 5px solid #1e88e5;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>Multiple Disease Prediction Using Machine Learning</header>
+
+  <div class="container">
+    <h2>Enter Patient Details</h2>
+
+    <div class="input-group">
+      <label>Age</label>
+      <input type="number" id="age" placeholder="Enter age" />
+    </div>
+
+    <div class="input-group">
+      <label>BMI</label>
+      <input type="number" id="bmi" placeholder="Enter BMI" />
+    </div>
+
+    <div class="input-group">
+      <label>Blood Pressure</label>
+      <input type="number" id="bp" placeholder="Enter blood pressure" />
+    </div>
+
+    <button onclick="predictDisease()">Predict Disease</button>
+
+    <div id="result" class="result"></div>
+  </div>
+
+<script>
+function predictDisease() {
+  const age = document.getElementById('age').value;
+  const bmi = document.getElementById('bmi').value;
+  const bp = document.getElementById('bp').value;
+
+  if (!age || !bmi || !bp) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  let prediction = "";
+
+  if (bmi > 30) prediction = "High chance of Diabetes";
+  else if (bp > 140) prediction = "Possible Hypertension";
+  else prediction = "No major disease detected";
+
+  const resultBox = document.getElementById('result');
+  resultBox.style.display = 'block';
+  resultBox.innerHTML = `<strong>Prediction:</strong> ${prediction}`;
+}
+</script>
+
+</body>
+</html>
